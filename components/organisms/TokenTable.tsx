@@ -15,7 +15,7 @@ interface TokenTableProps {
   error?: string | null;
 }
 
-export const TokenTable = memo(({ tokens, category, loading, error }: TokenTableProps) => {
+export const TokenTable = memo(({ tokens = [], category, loading, error }: TokenTableProps) => {
   const [sortKey, setSortKey] = useState<string>("createdAt");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   const [selectedToken, setSelectedToken] = useState<Token | null>(null);
@@ -54,6 +54,14 @@ export const TokenTable = memo(({ tokens, category, loading, error }: TokenTable
     return (
       <div className="flex items-center justify-center h-64 text-red-400">
         Error loading tokens: {error}
+      </div>
+    );
+  }
+
+  if (!loading && sortedTokens.length === 0) {
+    return (
+      <div className="flex items-center justify-center h-64 text-gray-400">
+        No tokens found
       </div>
     );
   }
