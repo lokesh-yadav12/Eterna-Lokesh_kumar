@@ -11,16 +11,16 @@ interface BadgeProps {
 
 export const Badge = memo(({ children, variant = "default", className }: BadgeProps) => {
   const variants = {
-    default: "bg-gray-800 text-gray-300",
-    success: "bg-green-500/20 text-green-400",
-    warning: "bg-yellow-500/20 text-yellow-400",
-    danger: "bg-red-500/20 text-red-400",
+    default: "bg-[#242b38] text-[#9ca3af] border border-[#2d3748]",
+    success: "bg-[#10b981]/10 text-[#10b981] border border-[#10b981]/20",
+    warning: "bg-[#f59e0b]/10 text-[#f59e0b] border border-[#f59e0b]/20",
+    danger: "bg-[#ef4444]/10 text-[#ef4444] border border-[#ef4444]/20",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2 py-0.5 rounded text-xs font-medium",
+        "inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium",
         variants[variant],
         className
       )}

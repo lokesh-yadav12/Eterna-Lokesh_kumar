@@ -2,7 +2,6 @@
 
 import { memo } from "react";
 import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface TableHeaderProps {
   label: string;
@@ -23,21 +22,21 @@ export const TableHeader = memo(({
   const canSort = sortKey && onSort;
 
   return (
-    <th className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+    <th className="px-3 sm:px-4 py-3 text-left text-xs font-semibold text-[#9ca3af] uppercase tracking-wide">
       {canSort ? (
         <button
           onClick={() => onSort(sortKey)}
-          className="flex items-center gap-1 hover:text-gray-300 transition-colors"
+          className="flex items-center gap-1.5 hover:text-[#e8eaed] transition-colors"
         >
           {label}
           {isSorted ? (
             sortOrder === "asc" ? (
-              <ArrowUp className="w-3 h-3" />
+              <ArrowUp className="w-3.5 h-3.5" strokeWidth={2.5} />
             ) : (
-              <ArrowDown className="w-3 h-3" />
+              <ArrowDown className="w-3.5 h-3.5" strokeWidth={2.5} />
             )
           ) : (
-            <ArrowUpDown className="w-3 h-3 opacity-50" />
+            <ArrowUpDown className="w-3.5 h-3.5 opacity-40" strokeWidth={2} />
           )}
         </button>
       ) : (

@@ -3,26 +3,41 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg-primary: #0f1419;
+    --bg-secondary: #1a1f29;
+    --bg-tertiary: #242b38;
+    --border-color: #2d3748;
+    --text-primary: #e8eaed;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --accent-blue: #3b82f6;
+    --accent-yellow: #f59e0b;
+  }
+  
   * {
-    @apply border-gray-800;
+    @apply border-[#2d3748];
   }
   
   body {
-    @apply bg-black text-white;
+    @apply bg-[#0f1419] text-[#e8eaed] antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 }
 
 @layer utilities {
   .animate-in {
-    animation: fadeIn 0.2s ease-in;
+    animation: fadeIn 0.15s ease-out;
   }
   
   .fade-in-0 {
-    animation: fadeIn 0.2s ease-in;
+    animation: fadeIn 0.15s ease-out;
   }
   
   .zoom-in-95 {
-    animation: zoomIn 0.2s ease-in;
+    animation: zoomIn 0.15s ease-out;
   }
 }
 
@@ -38,7 +53,7 @@
 @keyframes zoomIn {
   from {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.98);
   }
   to {
     opacity: 1;
@@ -46,25 +61,24 @@
   }
 }
 
-/* Smooth scrolling */
 html {
   scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-900;
+  background: #1a1f29;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-700 rounded;
+  background: #4b5563;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-600;
+  background: #6b7280;
 }

@@ -5,7 +5,7 @@ import { Token, TokenCategory } from "@/types/token";
 import { TokenRow } from "@/components/molecules/TokenRow";
 import { TableHeader } from "@/components/molecules/TableHeader";
 import { TableSkeleton } from "@/components/molecules/TableSkeleton";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { formatPrice, formatNumber } from "@/lib/utils";
 
 interface TokenTableProps {
@@ -52,16 +52,22 @@ export const TokenTable = memo(({ tokens = [], category, loading, error }: Token
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-64 text-red-400">
-        Error loading tokens: {error}
+      <div className="flex items-center justify-center h-64 text-[#ef4444] bg-[#ef4444]/5 rounded-lg border border-[#ef4444]/20 m-4">
+        <div className="text-center">
+          <div className="text-sm font-medium">Error loading tokens</div>
+          <div className="text-xs text-[#9ca3af] mt-1">{error}</div>
+        </div>
       </div>
     );
   }
 
   if (!loading && sortedTokens.length === 0) {
     return (
-      <div className="flex items-center justify-center h-64 text-gray-400">
-        No tokens found
+      <div className="flex items-center justify-center h-64 text-[#9ca3af]">
+        <div className="text-center">
+          <div className="text-sm font-medium">No tokens found</div>
+          <div className="text-xs text-[#6b7280] mt-1">Check back later for new listings</div>
+        </div>
       </div>
     );
   }
@@ -70,7 +76,7 @@ export const TokenTable = memo(({ tokens = [], category, loading, error }: Token
     <>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px]">
-          <thead className="bg-gray-900/50">
+          <thead className="bg-[#242b38]/30 border-b border-[#2d3748]">
             <tr>
               <TableHeader label="Token" />
               <TableHeader
@@ -136,25 +142,25 @@ export const TokenTable = memo(({ tokens = [], category, loading, error }: Token
           {selectedToken && (
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <div className="text-gray-400">Price</div>
-                  <div className="font-medium">{formatPrice(selectedToken.price)}</div>
+                <div className="bg-[#242b38]/50 p-3 rounded-lg border border-[#2d3748]">
+                  <div className="text-[#9ca3af] text-xs mb-1">Price</div>
+                  <div className="font-semibold text-[#e8eaed]">{formatPrice(selectedToken.price)}</div>
                 </div>
-                <div>
-                  <div className="text-gray-400">Market Cap</div>
-                  <div className="font-medium">${formatNumber(selectedToken.marketCap)}</div>
+                <div className="bg-[#242b38]/50 p-3 rounded-lg border border-[#2d3748]">
+                  <div className="text-[#9ca3af] text-xs mb-1">Market Cap</div>
+                  <div className="font-semibold text-[#e8eaed]">${formatNumber(selectedToken.marketCap)}</div>
                 </div>
-                <div>
-                  <div className="text-gray-400">Liquidity</div>
-                  <div className="font-medium">${formatNumber(selectedToken.liquidity)}</div>
+                <div className="bg-[#242b38]/50 p-3 rounded-lg border border-[#2d3748]">
+                  <div className="text-[#9ca3af] text-xs mb-1">Liquidity</div>
+                  <div className="font-semibold text-[#e8eaed]">${formatNumber(selectedToken.liquidity)}</div>
                 </div>
-                <div>
-                  <div className="text-gray-400">Holders</div>
-                  <div className="font-medium">{formatNumber(selectedToken.holders)}</div>
+                <div className="bg-[#242b38]/50 p-3 rounded-lg border border-[#2d3748]">
+                  <div className="text-[#9ca3af] text-xs mb-1">Holders</div>
+                  <div className="font-semibold text-[#e8eaed]">{formatNumber(selectedToken.holders)}</div>
                 </div>
               </div>
-              <div className="pt-4 border-t border-gray-800">
-                <button className="w-full py-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-lg font-medium hover:opacity-90 transition-opacity">
+              <div className="pt-2 border-t border-[#2d3748]">
+                <button className="w-full py-3 bg-[#3b82f6] hover:bg-[#2563eb] rounded-lg font-semibold text-white transition-colors shadow-lg shadow-[#3b82f6]/20">
                   Buy Now
                 </button>
               </div>

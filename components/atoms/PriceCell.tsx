@@ -14,8 +14,8 @@ export const PriceCell = memo(({ price, previousPrice }: PriceCellProps) => {
 
   useEffect(() => {
     if (previousPrice !== undefined && previousPrice !== price) {
-      setFlashColor(price > previousPrice ? "text-green-400" : "text-red-400");
-      const timer = setTimeout(() => setFlashColor(""), 500);
+      setFlashColor(price > previousPrice ? "text-[#10b981]" : "text-[#ef4444]");
+      const timer = setTimeout(() => setFlashColor(""), 600);
       return () => clearTimeout(timer);
     }
   }, [price, previousPrice]);
@@ -23,8 +23,8 @@ export const PriceCell = memo(({ price, previousPrice }: PriceCellProps) => {
   return (
     <span
       className={cn(
-        "font-mono transition-colors duration-500",
-        flashColor || "text-gray-100"
+        "font-mono text-sm font-medium transition-colors duration-600",
+        flashColor || "text-[#e8eaed]"
       )}
     >
       {formatPrice(price)}

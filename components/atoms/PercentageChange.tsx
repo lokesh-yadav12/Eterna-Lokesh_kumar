@@ -3,7 +3,7 @@
 import { memo } from "react";
 import { formatPercentage } from "@/lib/utils";
 import { cn } from "@/lib/utils";
-import { TrendingUp, TrendingDown } from "lucide-react";
+import { ArrowUp, ArrowDown } from "lucide-react";
 
 interface PercentageChangeProps {
   value: number;
@@ -16,15 +16,15 @@ export const PercentageChange = memo(({ value, showIcon = true }: PercentageChan
   return (
     <span
       className={cn(
-        "flex items-center gap-1 font-medium",
-        isPositive ? "text-green-400" : "text-red-400"
+        "inline-flex items-center gap-1 font-medium text-sm",
+        isPositive ? "text-[#10b981]" : "text-[#ef4444]"
       )}
     >
       {showIcon && (
         isPositive ? (
-          <TrendingUp className="w-3 h-3" />
+          <ArrowUp className="w-3.5 h-3.5" strokeWidth={2.5} />
         ) : (
-          <TrendingDown className="w-3 h-3" />
+          <ArrowDown className="w-3.5 h-3.5" strokeWidth={2.5} />
         )
       )}
       {formatPercentage(value)}
